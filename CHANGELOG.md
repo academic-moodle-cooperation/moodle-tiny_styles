@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+5.2.1 (2026-10-17)
+-----------------
+* [FIXED] #168 Fix CSRF in element delete action (session key not enforced)
+
 5.2.0 (2026-08-06)
 -----------------
 * Moodle 5.2 compatible version
