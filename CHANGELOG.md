@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+5.1.2 (2026-10-17)
+-----------------
+* [FIXED] #168 Fix CSRF in element delete action (session key not enforced)
+
 5.1.1 (2026-02-06)
 -----------------
 * [FEATURE] #117 Removed German langstrings from the repository (now located in AMOS).
