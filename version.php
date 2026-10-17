@@ -26,7 +26,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tiny_styles';
-$plugin->release = 'v5.0.2';
-$plugin->version = 2025080602;
+$plugin->release = 'v5.0.3';
+$plugin->version = 2025080603;
 $plugin->requires = 2022112800;
 $plugin->maturity = MATURITY_STABLE;

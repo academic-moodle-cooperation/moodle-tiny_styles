@@ -170,7 +170,7 @@ $templatecontext = [
 
 
 if ($tinystylesaction === 'delete' && $id > 0) {
-    confirm_sesskey();
+    require_sesskey();
 
     $DB->delete_records('tiny_styles_elements', ['id' => $id]);
     $DB->delete_records('tiny_styles_cat_elements', ['elementid' => $id]);
