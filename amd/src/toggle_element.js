@@ -23,31 +23,44 @@
  */
 
 
-define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
+define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notification, Str) {
+    /**
+     * Promise resolving to the show/hide labels, otherwise it returns "[[hide,core]]" placeholder.
+     * @type {Promise<string[]>}
+     */
+    let labels = null;
+
     /**
      * Toggle the visibility icon based on new state
      *
      * @param {HTMLElement} button - The button element
      * @param {number} newState - The new visibility state (1 for visible, 0 for hidden)
+     * @returns {Promise<void>}
      */
-    const updateIcon = (button, newState) => {
+    const updateIcon = async(button, newState) => {
         const icon = button.querySelector('.enabled-icon');
 
         if (!icon) {
             return;
         }
+        const [show, hide] = await labels;
         if (newState === 1) {
             icon.classList.remove('fa-eye-slash');
             icon.classList.add('fa-eye');
-            button.title = M.util.get_string('hide', 'core');
+            button.title = hide;
         } else {
             icon.classList.remove('fa-eye');
             icon.classList.add('fa-eye-slash');
-            button.title = M.util.get_string('show', 'core');
+            button.title = show;
         }
     };
 
     const init = () => {
+        labels = Str.get_strings([
+            {key: 'show', component: 'core'},
+            {key: 'hide', component: 'core'},
+        ]);
+
         document.querySelectorAll('.toggle-enable-element').forEach(button => {
             button.addEventListener('click', async(event) => {
                 event.preventDefault();
@@ -69,7 +82,7 @@ define(['core/ajax', 'core/notification'], function(Ajax, Notification) {
                     }])[0];
 
                     if (response.success) {
-                        updateIcon(button, response.newstate);
+                        await updateIcon(button, response.newstate);
                     }
 
                 } catch (error) {
