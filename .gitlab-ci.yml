@@ -1,7 +1,3 @@
-default:
-  tags:
-    - moodle
-
 stages:
   - preflight
   - test
