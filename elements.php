@@ -164,7 +164,7 @@ $templatecontext = [
 
 // Handle delete action.
 if ($tinystylesaction === 'delete' && $id > 0) {
-    confirm_sesskey();
+    require_sesskey();
 
     try {
         tiny_styles_delete_element_with_bridges($id);
