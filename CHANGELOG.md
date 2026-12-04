@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+5.0.3 (2026-10-17)
+-----------------
+* [FIXED] #168 Fix CSRF in element delete action (session key not enforced)
+
 5.0.2 (2025-10-16)
 -----------------
 * [FIXED] #84 Fix editor list styling behavior [github #14]
